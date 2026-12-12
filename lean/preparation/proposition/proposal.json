@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that for every complex Hadamard matrix $H$ of order six, the pair of bases $\\{I_6,H\\}$ extends to three pairwise mutually unbiased bases of $\\mathbb{C}^6$ if and only if $H$ is equivalent to a member of the two-parameter Fourier family $F_6^{(2)}$, its transpose family $(F_6^{(2)})^{\\mathsf{T}}$, or the two-parameter Szöllősi family $X_6^{(2)}$.",
+      "id": "conditional-biconditional",
+      "lean_fragment": "  ∀ h : Fin 6 → Fin 6 → ℂ, orthonormal h → flat h →\n    ((∃ k : Fin 6 → Fin 6 → ℂ, orthonormal k ∧ flat k ∧ mutuallyUnbiased h k) ↔\n      ((∃ x y : ℂ, isPhase x ∧ isPhase y ∧\n          (equivalent h (unitaryScale (fourier x y)) ∨\n            equivalent h (unitaryScale (fun i j => fourier x y j i)))) ∨\n        (∃ x y u v : ℂ, isPhase x ∧ isPhase y ∧ isPhase u ∧ isPhase v ∧\n          x + y + (x * y)⁻¹ + u + v + (u * v)⁻¹ = 0 ∧\n          equivalent h (unitaryScale (szollosi x y u v)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complex Hadamard matrix of order six is a unitary $6\\times6$ matrix all of whose entries have modulus $1/\\sqrt{6}$. A matrix represents the orthonormal basis given by its columns. Two orthonormal bases are mutually unbiased when the squared modulus of the inner product of every cross-basis pair of vectors is $1/6$. Thus an extension of $\\{I_6,H\\}$ to a triple is a complex Hadamard matrix $K$ of order six for which $H^\\dagger K$ is also complex Hadamard.",
+      "id": "order-six-hadamard-domain",
+      "lean_fragment": "  let innerProduct (basisA basisB : Fin 6 → Fin 6 → ℂ) (i j : Fin 6) : ℂ :=\n    Finset.univ.sum (fun r : Fin 6 => star (basisA r i) * basisB r j)\n  let orthonormal (basis : Fin 6 → Fin 6 → ℂ) : Prop :=\n    ∀ i j : Fin 6, innerProduct basis basis i j = (if i = j then 1 else 0)\n  let flat (basis : Fin 6 → Fin 6 → ℂ) : Prop :=\n    ∀ i j : Fin 6, Complex.normSq (basis i j) = (1 : ℝ) / 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complex Hadamard matrix of order six is a unitary $6\\times6$ matrix all of whose entries have modulus $1/\\sqrt{6}$. A matrix represents the orthonormal basis given by its columns. Two orthonormal bases are mutually unbiased when the squared modulus of the inner product of every cross-basis pair of vectors is $1/6$. Thus an extension of $\\{I_6,H\\}$ to a triple is a complex Hadamard matrix $K$ of order six for which $H^\\dagger K$ is also complex Hadamard.",
+      "id": "third-basis-witness",
+      "lean_fragment": "  let mutuallyUnbiased (basisA basisB : Fin 6 → Fin 6 → ℂ) : Prop :=\n    ∀ i j : Fin 6, Complex.normSq (innerProduct basisA basisB i j) = (1 : ℝ) / 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hadamard equivalence means that $H=P_1D_1KD_2P_2$ for permutation matrices $P_1,P_2$ and diagonal unitary matrices $D_1,D_2$.",
+      "id": "hadamard-equivalence",
+      "lean_fragment": "  let isPhase (z : ℂ) : Prop := Complex.normSq z = 1\n  let equivalent (h representative : Fin 6 → Fin 6 → ℂ) : Prop :=\n    ∃ (rows columns : Equiv.Perm (Fin 6)) (rowPhase columnPhase : Fin 6 → ℂ),\n      (∀ i : Fin 6, isPhase (rowPhase i)) ∧\n      (∀ j : Fin 6, isPhase (columnPhase j)) ∧\n      (∀ i j : Fin 6,\n        h i j = rowPhase i * representative (rows i) (columns j) * columnPhase j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $\\omega=e^{2\\pi i/3}$. The Fourier family consists of the following matrices with $x$ and $y$ ranging independently over the complex unit circle. Its transpose family consists of their ordinary transposes.\n\n$$\n\\frac{1}{\\sqrt{6}}\n\\begin{pmatrix}\n1&1&1&1&1&1\\\\\n1&-\\omega^2x&\\omega&-x&\\omega^2&-\\omega x\\\\\n1&\\omega y&\\omega^2&y&\\omega&\\omega^2y\\\\\n1&-1&1&-1&1&-1\\\\\n1&\\omega^2x&\\omega&x&\\omega^2&\\omega x\\\\\n1&-\\omega y&\\omega^2&-y&\\omega&-\\omega^2y\n\\end{pmatrix}\n$$",
+      "id": "fourier-family",
+      "lean_fragment": "  let unitaryScale (m : Fin 6 → Fin 6 → ℂ) : Fin 6 → Fin 6 → ℂ :=\n    fun i j => m i j / ((Real.sqrt 6 : ℝ) : ℂ)\n  let omega : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / 3)\n  let fourier (x y : ℂ) : Fin 6 → Fin 6 → ℂ :=\n    ![![1, 1, 1, 1, 1, 1],\n      ![1, -(omega ^ 2 * x), omega, -x, omega ^ 2, -(omega * x)],\n      ![1, omega * y, omega ^ 2, y, omega, omega ^ 2 * y],\n      ![1, -1, 1, -1, 1, -1],\n      ![1, omega ^ 2 * x, omega, x, omega ^ 2, omega * x],\n      ![1, -(omega * y), omega ^ 2, -y, omega, -(omega ^ 2 * y)]]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $\\omega=e^{2\\pi i/3}$. The Fourier family consists of the following matrices with $x$ and $y$ ranging independently over the complex unit circle. Its transpose family consists of their ordinary transposes.",
+      "id": "ordinary-fourier-transpose",
+      "lean_fragment": "      ((∃ x y : ℂ, isPhase x ∧ isPhase y ∧\n          (equivalent h (unitaryScale (fourier x y)) ∨\n            equivalent h (unitaryScale (fun i j => fourier x y j i)))) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Szöllősi family consists of the following matrices, where $x,y,u,v$ lie on the complex unit circle and satisfy $x+y+(xy)^{-1}+u+v+(uv)^{-1}=0$. With $\\alpha=x+y+(xy)^{-1}$, the triples $x,y,(xy)^{-1}$ and $u,v,(uv)^{-1}$ are the roots, counted with multiplicity, of $z^3-\\alpha z^2+\\overline{\\alpha}z-1$ and the same polynomial with $\\alpha$ replaced by $-\\alpha$, respectively.",
+      "id": "szollosi-parameter-domain",
+      "lean_fragment": "        (∃ x y u v : ℂ, isPhase x ∧ isPhase y ∧ isPhase u ∧ isPhase v ∧\n          x + y + (x * y)⁻¹ + u + v + (u * v)⁻¹ = 0 ∧\n          equivalent h (unitaryScale (szollosi x y u v)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{1}{\\sqrt{6}}\n\\begin{pmatrix}\n1&1&1&1&1&1\\\\\n1&x^2y&xy^2&\\frac{xy}{uv}&uxy&vxy\\\\\n1&\\frac{x}{y}&x^2y&\\frac{x}{u}&\\frac{x}{v}&uvx\\\\\n1&uvx&uxy&-1&-uxy&-uvx\\\\\n1&\\frac{x}{u}&vxy&-\\frac{x}{u}&-1&-vxy\\\\\n1&\\frac{x}{v}&\\frac{xy}{uv}&-\\frac{xy}{uv}&-\\frac{x}{v}&-1\n\\end{pmatrix}\n$$",
+      "id": "szollosi-family-matrix",
+      "lean_fragment": "  let szollosi (x y u v : ℂ) : Fin 6 → Fin 6 → ℂ :=\n    ![![1, 1, 1, 1, 1, 1],\n      ![1, x ^ 2 * y, x * y ^ 2, x * y / (u * v), u * x * y, v * x * y],\n      ![1, x / y, x ^ 2 * y, x / u, x / v, u * v * x],\n      ![1, u * v * x, u * x * y, -1, -(u * x * y), -(u * v * x)],\n      ![1, x / u, v * x * y, -(x / u), -1, -(v * x * y)],\n      ![1, x / v, x * y / (u * v), -(x * y / (u * v)), -(x / v), -1]]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bdaf5707689b284a2766bf520b202a1a5080134d",
+  "reading": {
+    "en": {
+      "contribution": "The target states both directions of the classification. For every six by six complex Hadamard matrix, the standard basis and its column basis have a common mutually unbiased third basis exactly when the matrix is Hadamard equivalent to a member of the two-parameter Fourier family, its ordinary transpose family, or the two-parameter Szöllősi family.",
+      "credit": "Daniel McNulty and Stefan Weigert state the conjecture in their review. They cite numerical evidence from M. Matolcsi, Á. K. Matszangosz, D. Varga and M. Weiner. F. Szöllősi supplies the two-parameter family case, and P. Jaming, M. Matolcsi, P. Móra, F. Szöllősi and M. Weiner give the rigorous one-parameter Fourier construction.",
+      "motivation": "Classifying the pairs inside a mutually unbiased triple would narrow the possible pairwise transitions in a hypothetical family of four mutually unbiased bases in complex dimension six.",
+      "statement": "Prove or disprove that for every complex Hadamard matrix $H$ of order six, the pair of bases $\\{I_6,H\\}$ extends to three pairwise mutually unbiased bases of $\\mathbb{C}^6$ if and only if $H$ is equivalent to a member of the two-parameter Fourier family $F_6^{(2)}$, its transpose family $(F_6^{(2)})^{\\mathsf{T}}$, or the two-parameter Szöllősi family $X_6^{(2)}$.",
+      "title": "Which mutually unbiased pairs extend to triples in dimension six?"
+    },
+    "zh": {
+      "contribution": "目标保留分类的两个方向。每个六阶复 Hadamard 矩阵的列基与标准基有一组共同互无偏的第三基，当且仅当该矩阵 Hadamard 等价于双参数 Fourier 族、它的普通转置族或双参数 Szöllősi 族中的某个成员。",
+      "credit": "Daniel McNulty 与 Stefan Weigert 在综述中明确陈述猜想，并引用 M. Matolcsi、Á. K. Matszangosz、D. Varga 与 M. Weiner 的数值证据。F. Szöllősi 的构造覆盖其双参数族。P. Jaming、M. Matolcsi、P. Móra、F. Szöllősi 与 M. Weiner 给出一参数 Fourier 基对的严格构造。",
+      "motivation": "确定哪些互无偏基对可以出现在三基族中，会缩小六维复空间里假设存在的四基族所能采用的基间转移矩阵范围。",
+      "statement": "证明或否证下列猜想。对每个六阶复 Hadamard 矩阵 $H$，基对 $\\{I_6,H\\}$ 可扩张成 $\\mathbb{C}^6$ 中三组两两互无偏的基，当且仅当 $H$ 等价于双参数 Fourier 族 $F_6^{(2)}$、其转置族 $(F_6^{(2)})^{\\mathsf{T}}$ 或双参数 Szöllősi 族 $X_6^{(2)}$ 的某个成员。",
+      "title": "六维复空间中哪些互无偏基对可扩张成三基？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024124-E2F0-ClassifyPairsExtendingToUnbiasedTriplesInDimensionSix",
+  "review_scope": {
+    "boundary_cases": "The domain excludes non-Hadamard inputs. Ordinary transpose, family overlaps and repeated cubic roots are covered, and the phase denominators remain nonzero.",
+    "correspondence": {
+      "conclusion": "Existence of an orthonormal flat third basis with the prescribed cross inner products is equivalent to membership up to Hadamard equivalence in one of the three families.",
+      "correspondence": "The cross product is the matrix of conjugate column inner products. The family arrays share the same normalization. Phase constraints and a zero sum express the Szöllősi cubic root conditions.",
+      "definitions": "The finite column Gram identity represents unitarity. Squared norms encode flatness, cross-basis unbiasedness and unit phases. Explicit arrays and monomial equivalence represent the three families.",
+      "hypotheses": "The input has six complex rows and columns, with orthonormal columns and squared entry modulus one sixth. Both hypotheses govern both directions of the classification.",
+      "reviewer": "site-review-0StW5dm3IqAxkBiQsiAm7QOHduxln8Louz1dRKXSi9U",
+      "scope": "The target covers all dimension-six Hadamard pairs and both directions. It quantifies the third basis existentially, in accord with the conjecture about extendability.",
+      "source_statement": "Conjecture Eight dot One on page sixty-one of the second arXiv version classifies precisely the order-six complex Hadamard pairs with the standard basis that extend to a mutually unbiased triple."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, complex numbers, permutations, exponentials and square roots. The matrix and basis predicates are defined inside the proposition.",
+    "domains": "The ambient vector space is complex dimension six. All row and column indices range over six positions, and all family parameters and monomial factors lie on the complex unit circle.",
+    "nonvacuity": "Standard Fourier pairs supply actual inputs and extensions as in Theorem Seven dot Six. Theorem Seven dot Fourteen also gives a Hadamard pair that fails the extension condition.",
+    "preparer": "site-publication-bdaf5707689b284a2766bf520b202a1a5080134d",
+    "reviewer": "site-review-0StW5dm3IqAxkBiQsiAm7QOHduxln8Louz1dRKXSi9U",
+    "source_sha256": "4c13b4d0a56c20634f17e1ce3c5b53184aab99ce6809f8b88770ba61139d48c6",
+    "target_digest": "1cdb20997bed523760bcbc5f7cec7504a4485382a734c44cfa97d536ab746503"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Conjecture Eight dot One in subsection Eight dot One on page sixty-one of the review, arXiv version two.",
+    "path": "README.md",
+    "prior_credit": "McNulty and Weigert state the conjecture after reporting the numerical evidence of M. Matolcsi, Á. K. Matszangosz, D. Varga and M. Weiner. The review credits F. Szöllősi for the construction that extends every pair from his two-parameter family. It also reports the rigorous one-parameter construction of P. Jaming, M. Matolcsi, P. Móra, F. Szöllősi and M. Weiner for certain Fourier pairs.",
+    "revision": "bdaf5707689b284a2766bf520b202a1a5080134d",
+    "sha256": "4c13b4d0a56c20634f17e1ce3c5b53184aab99ce6809f8b88770ba61139d48c6"
+  },
+  "source_digest": "4c13b4d0a56c20634f17e1ce3c5b53184aab99ce6809f8b88770ba61139d48c6",
+  "sources": {
+    "README.md": {
+      "sha256": "4c13b4d0a56c20634f17e1ce3c5b53184aab99ce6809f8b88770ba61139d48c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let innerProduct (basisA basisB : Fin 6 → Fin 6 → ℂ) (i j : Fin 6) : ℂ :=\n    Finset.univ.sum (fun r : Fin 6 => star (basisA r i) * basisB r j)\n  let orthonormal (basis : Fin 6 → Fin 6 → ℂ) : Prop :=\n    ∀ i j : Fin 6, innerProduct basis basis i j = (if i = j then 1 else 0)\n  let flat (basis : Fin 6 → Fin 6 → ℂ) : Prop :=\n    ∀ i j : Fin 6, Complex.normSq (basis i j) = (1 : ℝ) / 6\n  let mutuallyUnbiased (basisA basisB : Fin 6 → Fin 6 → ℂ) : Prop :=\n    ∀ i j : Fin 6, Complex.normSq (innerProduct basisA basisB i j) = (1 : ℝ) / 6\n  let isPhase (z : ℂ) : Prop := Complex.normSq z = 1\n  let equivalent (h representative : Fin 6 → Fin 6 → ℂ) : Prop :=\n    ∃ (rows columns : Equiv.Perm (Fin 6)) (rowPhase columnPhase : Fin 6 → ℂ),\n      (∀ i : Fin 6, isPhase (rowPhase i)) ∧\n      (∀ j : Fin 6, isPhase (columnPhase j)) ∧\n      (∀ i j : Fin 6,\n        h i j = rowPhase i * representative (rows i) (columns j) * columnPhase j)\n  let unitaryScale (m : Fin 6 → Fin 6 → ℂ) : Fin 6 → Fin 6 → ℂ :=\n    fun i j => m i j / ((Real.sqrt 6 : ℝ) : ℂ)\n  let omega : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / 3)\n  let fourier (x y : ℂ) : Fin 6 → Fin 6 → ℂ :=\n    ![![1, 1, 1, 1, 1, 1],\n      ![1, -(omega ^ 2 * x), omega, -x, omega ^ 2, -(omega * x)],\n      ![1, omega * y, omega ^ 2, y, omega, omega ^ 2 * y],\n      ![1, -1, 1, -1, 1, -1],\n      ![1, omega ^ 2 * x, omega, x, omega ^ 2, omega * x],\n      ![1, -(omega * y), omega ^ 2, -y, omega, -(omega ^ 2 * y)]]\n  let szollosi (x y u v : ℂ) : Fin 6 → Fin 6 → ℂ :=\n    ![![1, 1, 1, 1, 1, 1],\n      ![1, x ^ 2 * y, x * y ^ 2, x * y / (u * v), u * x * y, v * x * y],\n      ![1, x / y, x ^ 2 * y, x / u, x / v, u * v * x],\n      ![1, u * v * x, u * x * y, -1, -(u * x * y), -(u * v * x)],\n      ![1, x / u, v * x * y, -(x / u), -1, -(v * x * y)],\n      ![1, x / v, x * y / (u * v), -(x * y / (u * v)), -(x / v), -1]]\n  ∀ h : Fin 6 → Fin 6 → ℂ, orthonormal h → flat h →\n    ((∃ k : Fin 6 → Fin 6 → ℂ, orthonormal k ∧ flat k ∧ mutuallyUnbiased h k) ↔\n      ((∃ x y : ℂ, isPhase x ∧ isPhase y ∧\n          (equivalent h (unitaryScale (fourier x y)) ∨\n            equivalent h (unitaryScale (fun i j => fourier x y j i)))) ∨\n        (∃ x y u v : ℂ, isPhase x ∧ isPhase y ∧ isPhase u ∧ isPhase v ∧\n          x + y + (x * y)⁻¹ + u + v + (u * v)⁻¹ = 0 ∧\n          equivalent h (unitaryScale (szollosi x y u v)))))\n",
+    "state": "preparing",
+    "target_digest": "1cdb20997bed523760bcbc5f7cec7504a4485382a734c44cfa97d536ab746503"
+  },
+  "target_id": "proposition"
+}

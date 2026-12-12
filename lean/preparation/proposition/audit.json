@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The conjecture concerns Hadamard inputs, and overlaps between families are permitted by the disjunction.",
+      "clause": "conditional-biconditional",
+      "conclusion": "Existence of a third basis is equivalent to membership, up to Hadamard equivalence, in at least one of the three named families.",
+      "definitions": "The column basis starts unbiased to the identity exactly when it is orthonormal and its entries have the required constant modulus.",
+      "dependencies": "The conclusion uses the local matrix and inner-product definitions. Mathlib supplies the mathematical objects and notation.",
+      "hypotheses": "Orthonormality and flatness of the input precede the parenthesized biconditional and govern both directions.",
+      "nonvacuity": "The normalized standard Fourier matrix supplies a Hadamard input, and the published results exhibit extensions for some inputs in this domain.",
+      "quantifiers": "The target quantifies universally over six by six complex matrices. The two implications restrict that universal domain before either direction of the biconditional is considered.",
+      "scope_and_credit": "McNulty and Weigert explicitly state this conjecture in subsection Eight dot One. The numerical study they cite supports the proposed classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Gram condition specifies one on the diagonal and zero off it. The positive flatness value excludes zero entries in admissible inputs.",
+      "clause": "order-six-hadamard-domain",
+      "conclusion": "The Gram identity gives an orthonormal basis of the entire six-dimensional space, and the flat entries give unbiasedness to the standard basis.",
+      "definitions": "Conjugating the first column and summing its products with the second gives the complex column inner product. The Gram matrix is the identity, and entry norm squared is one sixth.",
+      "dependencies": "The encoding uses finite sums, complex conjugation and the squared complex norm. The fixed dimension makes the column Gram identity sufficient for a basis.",
+      "hypotheses": "The matrix has six complex rows and six complex columns. For a square matrix the column Gram identity is equivalent to unitarity.",
+      "nonvacuity": "The normalized standard Fourier matrix satisfies both constraints, and the basis matrix represents its six columns.",
+      "quantifiers": "The column indices and the summation index range over all six entries, so every Gram entry and every matrix entry is included.",
+      "scope_and_credit": "The matrix and unbiasedness conventions follow Definitions One dot One and One dot Two and allow any Hadamard matrix of the given order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All cross-column pairs are tested, including equal index positions. A basis shared with either earlier basis would produce a cross squared inner product of one.",
+      "clause": "third-basis-witness",
+      "conclusion": "The three bases are pairwise mutually unbiased. The product of the conjugate transpose of the input and the candidate is unitary because both factors are unitary.",
+      "definitions": "The cross-column inner products are the entries of the product of the conjugate transpose of the input and the candidate matrix.",
+      "dependencies": "The witness branch on line thirty-seven invokes this inner-product test and the same Gram and flatness predicates used for the input.",
+      "hypotheses": "The candidate is orthonormal and flat and satisfies the cross-basis test with the input, which already satisfies orthonormality and flatness.",
+      "nonvacuity": "Theorem Seven dot Six gives third bases for the normalized standard Fourier pair, so the witness condition is attainable.",
+      "quantifiers": "The left side existentially quantifies one entire matrix of a third basis, and the cross-basis predicate checks every pair of columns.",
+      "scope_and_credit": "This is the extendability condition in Conjecture Eight dot One. Problem Ten dot Five asks for all compatible pairs of matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity permutations and phases all equal to one are permitted. The phase condition forbids a zero factor at every parameter value.",
+      "clause": "hadamard-equivalence",
+      "conclusion": "The matrix is equivalent to a representative exactly when these operations yield its entries. Inverse permutations and inverse phases reverse the transformation.",
+      "definitions": "Reindexing implements permutation multiplication, and the two unit phase factors implement left and right diagonal unitary multiplication.",
+      "dependencies": "The definition uses finite permutations and complex squared norm. Reindexing the phases across a permutation gives the factor order in the manuscript.",
+      "hypotheses": "Every row and column phase has squared modulus one. The reindexings are independent bijections of the six positions.",
+      "nonvacuity": "The identity choices witness reflexivity. Acting on the entire triple by the left monomial unitary preserves the standard basis as a set of rays.",
+      "quantifiers": "There exist independent row and column permutations and two families of complex unit phases. The resulting entry equality holds for every row and column.",
+      "scope_and_credit": "This is Hadamard equivalence from Definition B dot One, used for the equivalence classes of matrices paired with the standard basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameters may equal one and may coincide. The full parameter range includes choices where the source reports numerical evidence.",
+      "clause": "fourier-family",
+      "conclusion": "Equivalence to a member of this normalized family supplies a possible classification branch. The witness on the opposite side is an entire third basis.",
+      "definitions": "All thirty-six array entries agree with Equation Seven dot Fifteen. The given exponential defines the third root of unity used in the array.",
+      "dependencies": "Complex exponential, the real square root coerced to the complex numbers, and the array indexed by six rows and columns supply the representative.",
+      "hypotheses": "The two parameters independently range over the full complex unit circle. Every representative is divided by the positive square root of six.",
+      "nonvacuity": "The standard Fourier case gives an admissible representative with a third basis. The conjecture also includes all other phase choices.",
+      "quantifiers": "The formula gives a representative for every pair of complex phases. The phase constraints are in the existential disjunction on lines thirty-eight and thirty-nine.",
+      "scope_and_credit": "Equation Seven dot Fifteen gives the family. Jaming and coauthors construct extensions for a restricted Fourier family and report numerical evidence for the general family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A representative that belongs to several listed families remains admissible. A matrix equal to its transpose is covered.",
+      "clause": "ordinary-fourier-transpose",
+      "conclusion": "The transpose family contributes an arm of the allowed list. Its membership is sufficient for extension in the conjectured reverse direction.",
+      "definitions": "Swapping row and column indices gives the ordinary transpose. The common scalar normalization commutes with this reindexing.",
+      "dependencies": "The construction uses the existing Fourier array, swapped indices and the common scale. Transposition uses no complex conjugation.",
+      "hypotheses": "The two parameters independently range over all phases, and equivalence is tested against a representative after transposing it.",
+      "nonvacuity": "The ordinary transpose of a square unitary flat matrix is unitary and flat, so normalized transposed representatives are admissible inputs.",
+      "quantifiers": "The same existential parameter pair can witness either arm of the Fourier disjunction, which represents the union of the original family and its transpose.",
+      "scope_and_credit": "McNulty and Weigert explicitly list the transpose family in Conjecture Eight dot One. It belongs in the statement wherever it may overlap another branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ordered choices permit repeated roots counted with multiplicity, including a boundary point whenever both cubic root conditions hold.",
+      "clause": "szollosi-parameter-domain",
+      "conclusion": "The triples are the multisets of roots of the paired cubic polynomials with opposite parameters. Conversely the source triples give the Lean phase and zero-sum conditions.",
+      "definitions": "Viète’s formulas give each third root as the inverse product of the first two. Since their product is one and all roots are unit phases, the pairwise product sum is the conjugate of the root sum.",
+      "dependencies": "The cubic coefficient identities and the unit-circle condition justify expressing the joint parameter region through the two inverses and a single zero sum.",
+      "hypotheses": "All four parameters are unit phases. Both derived third roots are on the unit circle, and the two opposite root sums place the parameter in the intersection of the deltoid regions.",
+      "nonvacuity": "Both triples can be the three cube roots of unity, supplying a parameter choice with zero root sum on each side.",
+      "quantifiers": "The existential branch allows any ordered four complex phases for which the two sums of three roots are negatives of one another.",
+      "scope_and_credit": "Equation Seven dot Fourteen and its discussion of intersecting deltoids give the parameter domain, crediting Szöllősi’s construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots remain allowed. The formula denominators stay nonzero because all individual factors remain unit phases.",
+      "clause": "szollosi-family-matrix",
+      "conclusion": "The right side includes Hadamard equivalence to a normalized Szöllősi representative with parameters in the stated domain.",
+      "definitions": "The array implements Equation Seven dot Fourteen in row order, including each quotient, off-diagonal minus sign and lower right diagonal entry.",
+      "dependencies": "The matrix uses complex products, quotients and the shared normalization. The separate phase test and zero sum delimit the parameters of the representative.",
+      "hypotheses": "The phase conditions make every denominator nonzero. The common scale divides the whole dephased matrix by the positive square root of six.",
+      "nonvacuity": "Zero root sum gives admissible parameters, and Theorem Seven dot Five constructs triples using the Szöllősi family.",
+      "quantifiers": "The displayed formula gives all thirty-six entries for any qualifying parameter tuple, used in the normalized equivalence branch on the last line.",
+      "scope_and_credit": "Equation Seven dot Fourteen and Theorem Seven dot Five document Szöllősi’s family and its extension result. The construction covers this sufficient case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ae8f67f4b09ea76dd2cd7089e9b3d04fa81c81301158d39851cb619df08a481",
+  "repository": "lean4human/L4H-20261212-024124-E2F0-ClassifyPairsExtendingToUnbiasedTriplesInDimensionSix",
+  "reviewer_operation": "site-review-0StW5dm3IqAxkBiQsiAm7QOHduxln8Louz1dRKXSi9U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete explicitly numbered conjecture on page sixty-one, Definitions One dot One and One dot Two, Definition B dot One, and both arrays with their parameter domains in Equations Seven dot Fourteen and Seven dot Fifteen. The universal input and its two hypotheses, the third basis witness, Hadamard equivalence, both Fourier forms, and the Szöllősi parameters and matrix account for every part of the biconditional. Both decoded language versions express the same conjecture and formulas. The frozen Chinese statement and the shared assumptions match the Lean target. The partial theorems and the separate questions in Section Ten have their own ranges.",
+  "source_digest": "4c13b4d0a56c20634f17e1ce3c5b53184aab99ce6809f8b88770ba61139d48c6",
+  "target_id": "proposition"
+}

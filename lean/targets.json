@@ -24,6 +24,30 @@
           "value": "该分类将确定六维复空间中的互无偏三基族可以包含哪些基对。结合 Fourier 族的四基扩张排除定理，任何假设存在的四基族，其每个基对的转移矩阵都必须与 Szöllősi 族的某个成员 Hadamard 等价。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain excludes non-Hadamard inputs. Ordinary transpose, family overlaps and repeated cubic roots are covered, and the phase denominators remain nonzero.",
+        "correspondence": {
+          "conclusion": "Existence of an orthonormal flat third basis with the prescribed cross inner products is equivalent to membership up to Hadamard equivalence in one of the three families.",
+          "correspondence": "The cross product is the matrix of conjugate column inner products. The family arrays share the same normalization. Phase constraints and a zero sum express the Szöllősi cubic root conditions.",
+          "definitions": "The finite column Gram identity represents unitarity. Squared norms encode flatness, cross-basis unbiasedness and unit phases. Explicit arrays and monomial equivalence represent the three families.",
+          "hypotheses": "The input has six complex rows and columns, with orthonormal columns and squared entry modulus one sixth. Both hypotheses govern both directions of the classification.",
+          "reviewer": "site-review-0StW5dm3IqAxkBiQsiAm7QOHduxln8Louz1dRKXSi9U",
+          "scope": "The target covers all dimension-six Hadamard pairs and both directions. It quantifies the third basis existentially, in accord with the conjecture about extendability.",
+          "source_statement": "Conjecture Eight dot One on page sixty-one of the second arXiv version classifies precisely the order-six complex Hadamard pairs with the standard basis that extend to a mutually unbiased triple."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, complex numbers, permutations, exponentials and square roots. The matrix and basis predicates are defined inside the proposition.",
+        "domains": "The ambient vector space is complex dimension six. All row and column indices range over six positions, and all family parameters and monomial factors lie on the complex unit circle.",
+        "evidence": {
+          "audit_sha256": "a9af061dc4f4837915a0113a3a8c85fdbdc0b6716abae958f360b4b9ca2ad76f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ae8f67f4b09ea76dd2cd7089e9b3d04fa81c81301158d39851cb619df08a481"
+        },
+        "nonvacuity": "Standard Fourier pairs supply actual inputs and extensions as in Theorem Seven dot Six. Theorem Seven dot Fourteen also gives a Hadamard pair that fails the extension condition.",
+        "preparer": "site-publication-bdaf5707689b284a2766bf520b202a1a5080134d",
+        "reviewer": "site-review-0StW5dm3IqAxkBiQsiAm7QOHduxln8Louz1dRKXSi9U",
+        "source_sha256": "4c13b4d0a56c20634f17e1ce3c5b53184aab99ce6809f8b88770ba61139d48c6",
+        "target_digest": "1cdb20997bed523760bcbc5f7cec7504a4485382a734c44cfa97d536ab746503"
+      },
       "source": {
         "authors": [
           "Daniel McNulty",
@@ -35,7 +59,7 @@
         "revision": "bdaf5707689b284a2766bf520b202a1a5080134d",
         "sha256": "4c13b4d0a56c20634f17e1ce3c5b53184aab99ce6809f8b88770ba61139d48c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1cdb20997bed523760bcbc5f7cec7504a4485382a734c44cfa97d536ab746503"
     }
   }

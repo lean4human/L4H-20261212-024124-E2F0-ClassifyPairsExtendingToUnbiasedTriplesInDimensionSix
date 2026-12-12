@@ -49,3 +49,17 @@ The portal freezes the statement below and registers the exact [Lean target](../
     1&\frac{x}{v}&\frac{xy}{uv}&-\frac{xy}{uv}&-\frac{x}{v}&-1
     \end{pmatrix}
     $$
+
+## Source attribution
+
+Authors: Daniel McNulty, Stefan Weigert
+
+Location: Conjecture Eight dot One in subsection Eight dot One on page sixty-one of the review, arXiv version two.
+
+McNulty and Weigert state the conjecture after reporting the numerical evidence of M. Matolcsi, Á. K. Matszangosz, D. Varga and M. Weiner. The review credits F. Szöllősi for the construction that extends every pair from his two-parameter family. It also reports the rigorous one-parameter construction of P. Jaming, M. Matolcsi, P. Móra, F. Szöllősi and M. Weiner for certain Fourier pairs.
+
+Previous manuscript commit: `55b31bcf787de503527af132c89146004ef2d6d4`
+
+## 中文题面
+
+证明或否证下列猜想。对每个六阶复 Hadamard 矩阵 $H$，基对 $\{I_6,H\}$ 可扩张成 $\mathbb{C}^6$ 中三组两两互无偏的基，当且仅当 $H$ 等价于双参数 Fourier 族 $F_6^{(2)}$、其转置族 $(F_6^{(2)})^{\mathsf{T}}$ 或双参数 Szöllősi 族 $X_6^{(2)}$ 的某个成员。

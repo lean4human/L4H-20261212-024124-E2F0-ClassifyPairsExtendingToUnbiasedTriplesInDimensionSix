@@ -34,10 +34,10 @@ def wishpool_target_prop : Prop :=
       ![1, x / u, v * x * y, -(x / u), -1, -(v * x * y)],
       ![1, x / v, x * y / (u * v), -(x * y / (u * v)), -(x / v), -1]]
   ∀ h : Fin 6 → Fin 6 → ℂ, orthonormal h → flat h →
-    (∃ k : Fin 6 → Fin 6 → ℂ, orthonormal k ∧ flat k ∧ mutuallyUnbiased h k) ↔
-    ((∃ x y : ℂ, isPhase x ∧ isPhase y ∧
-        (equivalent h (unitaryScale (fourier x y)) ∨
-          equivalent h (unitaryScale (fun i j => fourier x y j i)))) ∨
-      (∃ x y u v : ℂ, isPhase x ∧ isPhase y ∧ isPhase u ∧ isPhase v ∧
-        x + y + (x * y)⁻¹ + u + v + (u * v)⁻¹ = 0 ∧
-        equivalent h (unitaryScale (szollosi x y u v))))
+    ((∃ k : Fin 6 → Fin 6 → ℂ, orthonormal k ∧ flat k ∧ mutuallyUnbiased h k) ↔
+      ((∃ x y : ℂ, isPhase x ∧ isPhase y ∧
+          (equivalent h (unitaryScale (fourier x y)) ∨
+            equivalent h (unitaryScale (fun i j => fourier x y j i)))) ∨
+        (∃ x y u v : ℂ, isPhase x ∧ isPhase y ∧ isPhase u ∧ isPhase v ∧
+          x + y + (x * y)⁻¹ + u + v + (u * v)⁻¹ = 0 ∧
+          equivalent h (unitaryScale (szollosi x y u v)))))

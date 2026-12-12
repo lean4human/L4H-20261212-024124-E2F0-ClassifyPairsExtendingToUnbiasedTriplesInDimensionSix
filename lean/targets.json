@@ -32,11 +32,11 @@
         "locator": "Conjecture Eight dot One in subsection Eight dot One on page sixty-one of the review, arXiv version two.",
         "path": "README.md",
         "prior_credit": "McNulty and Weigert state the conjecture after reporting the numerical evidence of M. Matolcsi, Á. K. Matszangosz, D. Varga and M. Weiner. The review credits F. Szöllősi for the construction that extends every pair from his two-parameter family. It also reports the rigorous one-parameter construction of P. Jaming, M. Matolcsi, P. Móra, F. Szöllősi and M. Weiner for certain Fourier pairs.",
-        "revision": "55b31bcf787de503527af132c89146004ef2d6d4",
-        "sha256": "1353f6ae4bedff396397fd864bf8717dc1ba70dfb64bedf9856add7bbea903ff"
+        "revision": "bdaf5707689b284a2766bf520b202a1a5080134d",
+        "sha256": "4c13b4d0a56c20634f17e1ce3c5b53184aab99ce6809f8b88770ba61139d48c6"
       },
       "state": "preparing",
-      "target_digest": "94b9443284c2d78d89755607dd5ba5a692edd2b449b697d94d86ac55d6dbcd77"
+      "target_digest": "1cdb20997bed523760bcbc5f7cec7504a4485382a734c44cfa97d536ab746503"
     }
   }
 }

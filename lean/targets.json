@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024124-E2F0-ClassifyPairsExtendingToUnbiasedTriplesInDimensionSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every complex Hadamard matrix $H$ of order six, the pair of bases $\\{I_6,H\\}$ extends to three pairwise mutually unbiased bases of $\\mathbb{C}^6$ if and only if $H$ is equivalent to a member of the two-parameter Fourier family $F_6^{(2)}$, its transpose family $(F_6^{(2)})^{\\mathsf{T}}$, or the two-parameter Szöllősi family $X_6^{(2)}$.",
+          "title": "Which mutually unbiased pairs extend to triples in dimension six?",
+          "value": "The classification would determine precisely which pairs can occur inside any triple of mutually unbiased bases in complex dimension six. Together with the Fourier-family exclusion for quadruples, it would restrict all pairwise transitions in a hypothetical quadruple to the Szöllősi family up to Hadamard equivalence."
+        },
+        "zh": {
+          "statement": "证明或否证下列猜想。对每个六阶复 Hadamard 矩阵 $H$，基对 $\\{I_6,H\\}$ 可扩张成 $\\mathbb{C}^6$ 中三组两两互无偏的基，当且仅当 $H$ 等价于双参数 Fourier 族 $F_6^{(2)}$、其转置族 $(F_6^{(2)})^{\\mathsf{T}}$ 或双参数 Szöllősi 族 $X_6^{(2)}$ 的某个成员。",
+          "title": "六维复空间中哪些互无偏基对可扩张成三基？",
+          "value": "该分类将确定六维复空间中的互无偏三基族可以包含哪些基对。结合 Fourier 族的四基扩张排除定理，任何假设存在的四基族，其每个基对的转移矩阵都必须与 Szöllősi 族的某个成员 Hadamard 等价。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Conjecture Eight dot One in subsection Eight dot One on page sixty-one of the review, arXiv version two.",
+        "path": "README.md",
+        "prior_credit": "McNulty and Weigert state the conjecture after reporting the numerical evidence of M. Matolcsi, Á. K. Matszangosz, D. Varga and M. Weiner. The review credits F. Szöllősi for the construction that extends every pair from his two-parameter family. It also reports the rigorous one-parameter construction of P. Jaming, M. Matolcsi, P. Móra, F. Szöllősi and M. Weiner for certain Fourier pairs.",
+        "revision": "55b31bcf787de503527af132c89146004ef2d6d4",
+        "sha256": "1353f6ae4bedff396397fd864bf8717dc1ba70dfb64bedf9856add7bbea903ff"
+      },
+      "state": "preparing",
+      "target_digest": "94b9443284c2d78d89755607dd5ba5a692edd2b449b697d94d86ac55d6dbcd77"
+    }
+  }
 }
